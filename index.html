@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Workout Management</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body><main><header><p class="eyebrow">DIGITAL WORKOUT SHEETS</p><h1>Workout management</h1><p>Organize exercise plans and record completed sessions. Use fictional data only.</p></header>
+<p id="status" role="status"></p>
+<section><h2 id="form-title">Add exercise</h2><form id="exercise-form"><label>Workout name<input name="workout" required maxlength="80" placeholder="Workout A"></label><label>Exercise<input name="exercise" required maxlength="80" placeholder="Bench press"></label><div class="fields"><label>Sets<input name="sets" type="number" min="1" max="100" required></label><label>Reps<input name="reps" type="number" min="1" max="1000" required></label><label>Load (kg)<input name="load" type="number" min="0" max="1000" step="0.01" required></label></div><button type="submit">Save exercise</button><button type="button" id="cancel" hidden>Cancel edit</button></form></section>
+<section><h2>Workout sheets</h2><div id="plans"></div></section>
+<section><h2>Session history</h2><div id="history"></div></section></main></body></html>
