@@ -19,7 +19,12 @@ function readState(storage) {
   const raw = storage.getItem(KEY);
   if (!raw) return { exercises: [], history: [] };
   const state = JSON.parse(raw);
-  if (!Array.isArray(state.exercises) || !Array.isArray(state.history)) throw new Error('Invalid saved data.');
+  if (!state || !Array.isArray(state.exercises) || !Array.isArray(state.history)) throw new Error('Invalid saved data.');
+  for (const e of [...state.exercises, ...state.history]) {
+    if (!e || typeof e.id !== 'string') throw new Error('Invalid saved record.');
+    normalizeExercise(e);
+  }
+  if (state.history.some(e => typeof e.completedAt !== 'string' || !Number.isFinite(Date.parse(e.completedAt)))) throw new Error('Invalid history date.');
   return state;
 }
 function saveState(storage, state) { storage.setItem(KEY, JSON.stringify(state)); }
